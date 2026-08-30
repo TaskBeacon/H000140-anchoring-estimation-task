@@ -1,0 +1,127 @@
+[
+  {
+    "subject_id": 101,
+    "labels": [
+      "mercury_year:baseline",
+      "venus_rotation:high_anchor",
+      "mars_year:low_anchor",
+      "jupiter_radius:baseline",
+      "saturn_year:high_anchor",
+      "moon_distance:low_anchor",
+      "neptune_year:baseline",
+      "earth_ocean:high_anchor",
+      "moon_radius:low_anchor"
+    ],
+    "order": [
+      "mars_year:low_anchor",
+      "moon_radius:low_anchor",
+      "neptune_year:baseline",
+      "mercury_year:baseline",
+      "saturn_year:high_anchor",
+      "moon_distance:low_anchor",
+      "venus_rotation:high_anchor",
+      "jupiter_radius:baseline",
+      "earth_ocean:high_anchor"
+    ]
+  },
+  {
+    "subject_id": 102,
+    "labels": [
+      "mercury_year:high_anchor",
+      "venus_rotation:low_anchor",
+      "mars_year:baseline",
+      "jupiter_radius:high_anchor",
+      "saturn_year:low_anchor",
+      "moon_distance:baseline",
+      "neptune_year:high_anchor",
+      "earth_ocean:low_anchor",
+      "moon_radius:baseline"
+    ],
+    "order": [
+      "mercury_year:high_anchor",
+      "moon_radius:baseline",
+      "venus_rotation:low_anchor",
+      "neptune_year:high_anchor",
+      "earth_ocean:low_anchor",
+      "saturn_year:low_anchor",
+      "moon_distance:baseline",
+      "jupiter_radius:high_anchor",
+      "mars_year:baseline"
+    ]
+  },
+  {
+    "subject_id": 103,
+    "labels": [
+      "mercury_year:low_anchor",
+      "venus_rotation:baseline",
+      "mars_year:high_anchor",
+      "jupiter_radius:low_anchor",
+      "saturn_year:baseline",
+      "moon_distance:high_anchor",
+      "neptune_year:low_anchor",
+      "earth_ocean:baseline",
+      "moon_radius:high_anchor"
+    ],
+    "order": [
+      "earth_ocean:baseline",
+      "moon_radius:high_anchor",
+      "venus_rotation:baseline",
+      "jupiter_radius:low_anchor",
+      "neptune_year:low_anchor",
+      "mercury_year:low_anchor",
+      "saturn_year:baseline",
+      "moon_distance:high_anchor",
+      "mars_year:high_anchor"
+    ]
+  },
+  {
+    "subject_id": 140,
+    "labels": [
+      "mercury_year:baseline",
+      "venus_rotation:high_anchor",
+      "mars_year:low_anchor",
+      "jupiter_radius:baseline",
+      "saturn_year:high_anchor",
+      "moon_distance:low_anchor",
+      "neptune_year:baseline",
+      "earth_ocean:high_anchor",
+      "moon_radius:low_anchor"
+    ],
+    "order": [
+      "mercury_year:baseline",
+      "moon_distance:low_anchor",
+      "venus_rotation:high_anchor",
+      "jupiter_radius:baseline",
+      "earth_ocean:high_anchor",
+      "neptune_year:baseline",
+      "moon_radius:low_anchor",
+      "mars_year:low_anchor",
+      "saturn_year:high_anchor"
+    ]
+  },
+  {
+    "subject_id": 999,
+    "labels": [
+      "mercury_year:high_anchor",
+      "venus_rotation:low_anchor",
+      "mars_year:baseline",
+      "jupiter_radius:high_anchor",
+      "saturn_year:low_anchor",
+      "moon_distance:baseline",
+      "neptune_year:high_anchor",
+      "earth_ocean:low_anchor",
+      "moon_radius:baseline"
+    ],
+    "order": [
+      "venus_rotation:low_anchor",
+      "saturn_year:low_anchor",
+      "moon_distance:baseline",
+      "moon_radius:baseline",
+      "earth_ocean:low_anchor",
+      "mars_year:baseline",
+      "mercury_year:high_anchor",
+      "neptune_year:high_anchor",
+      "jupiter_radius:high_anchor"
+    ]
+  }
+]

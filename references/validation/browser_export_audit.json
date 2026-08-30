@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "synthetic_test_session": true,
+  "subject_id": 140,
+  "runtime": "4d866ff003f6d3dc5bca3409b2c73b53f622d884",
+  "reduced_rows": 9,
+  "raw_rows": 53,
+  "arm_counts": {
+    "baseline": 3,
+    "low_anchor": 3,
+    "high_anchor": 3
+  },
+  "status_counts": {
+    "timeout": 2,
+    "valid": 6,
+    "invalid_format": 1
+  },
+  "native_schedule_parity": true,
+  "native_outcome_parity": true,
+  "natural_timeout_observed_s": 30.000599999904633,
+  "zero_valid": true,
+  "zero_primary_excluded_reason": "Comparison response timed out during operator inspection; exclusion correct and distinct from numeric validity.",
+  "first_item_note": "Natural blank timeout during initial operator inspection, retained without rerun.",
+  "console_errors": [],
+  "row_checks": [
+    {
+      "item": "mercury_year",
+      "arm": "baseline",
+      "status": "timeout",
+      "value": null,
+      "primary_eligible": false
+    },
+    {
+      "item": "moon_distance",
+      "arm": "low_anchor",
+      "status": "valid",
+      "value": 0,
+      "primary_eligible": false
+    },
+    {
+      "item": "venus_rotation",
+      "arm": "high_anchor",
+      "status": "invalid_format",
+      "value": null,
+      "primary_eligible": false
+    },
+    {
+      "item": "jupiter_radius",
+      "arm": "baseline",
+      "status": "timeout",
+      "value": null,
+      "primary_eligible": false
+    },
+    {
+      "item": "earth_ocean",
+      "arm": "high_anchor",
+      "status": "valid",
+      "value": 42,
+      "primary_eligible": true
+    },
+    {
+      "item": "neptune_year",
+      "arm": "baseline",
+      "status": "valid",
+      "value": 125,
+      "primary_eligible": true
+    },
+    {
+      "item": "moon_radius",
+      "arm": "low_anchor",
+      "status": "valid",
+      "value": 50,
+      "primary_eligible": true
+    },
+    {
+      "item": "mars_year",
+      "arm": "low_anchor",
+      "status": "valid",
+      "value": 100,
+      "primary_eligible": true
+    },
+    {
+      "item": "saturn_year",
+      "arm": "high_anchor",
+      "status": "valid",
+      "value": 200,
+      "primary_eligible": true
+    }
+  ],
+  "files": [
+    {
+      "name": "H000140-anchoring-estimation-task_raw.jsonl",
+      "bytes": 74154,
+      "sha256": "fdbc275c697590debbe67842030441dc52fcc77d669430b0ed54c59f9f613b0e",
+      "download_local_time": "2026-08-31 06:17:35 +08"
+    },
+    {
+      "name": "H000140-anchoring-estimation-task_reduced.csv",
+      "bytes": 26209,
+      "sha256": "cb25ff63ed1910b5bfa0678b81e2768c56e604026b080112c1684af7ede64b88",
+      "download_local_time": "2026-08-31 06:17:31 +08"
+    },
+    {
+      "name": "H000140-anchoring-estimation-task_reduced.json",
+      "bytes": 120902,
+      "sha256": "7b2338110d3828318e4c35aef2a0502a4e55a6a041c8992e01a42f14b839fd42",
+      "download_local_time": "2026-08-31 06:17:31 +08"
+    }
+  ]
+}

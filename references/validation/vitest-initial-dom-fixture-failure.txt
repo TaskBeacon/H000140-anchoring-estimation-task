@@ -1,0 +1,37 @@
+
+ RUN  v4.0.18 E:/Taskbeacon/psyflow-web-task140
+
+ ✓ tests/unit/stim-bank.test.ts (2 tests) 5ms
+ ✓ tests/unit/task-settings.test.ts (2 tests) 7ms
+ ✓ tests/unit/block-unit.test.ts (3 tests) 9ms
+ ✓ tests/unit/stage-plugin.test.ts (5 tests) 241ms
+ ❯ ../H000140-anchoring-estimation-task/tests/parity.test.ts (6 tests | 1 failed) 136ms
+     ✓ keeps byte-identical config and actual native BlockUnit orders 8ms
+     ✓ validates IDs and rotates every item across three lists without repeats 106ms
+     ✓ has exact stages, deadlines and empty editors with no comparison for baseline 1ms
+     ✓ zero is valid; drafts, invalid and out of range do not become zero 1ms
+     × real stage plugin DOM Enter output flows into actual task finalizer 17ms
+     ✓ compiled finalizer preserves response branches and primary eligibility 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  ../H000140-anchoring-estimation-task/tests/parity.test.ts > T/H140 full canonical semantics > real stage plugin DOM Enter output flows into actual task finalizer
+Error: Unsupported stimulus type: [object Object]
+ ❯ renderStimulus src/jspsych/PsyflowStagePlugin.ts:761:13
+    759|     default: {
+    760|       const exhaustiveCheck: never = spec;
+    761|       throw new Error(`Unsupported stimulus type: ${String(exhaustiveC…
+       |             ^
+    762|     }
+    763|   }
+ ❯ PsyflowStagePlugin.trial src/jspsych/PsyflowStagePlugin.ts:1011:7
+ ❯ ../H000140-anchoring-estimation-task/tests/parity.test.ts:42:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 17 passed (18)
+   Start at  06:01:28
+   Duration  2.49s (transform 710ms, setup 0ms, import 1.36s, tests 399ms, environment 7.11s)
+

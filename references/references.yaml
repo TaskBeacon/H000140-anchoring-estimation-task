@@ -1,0 +1,21 @@
+task_id: T000140
+generated_at: '2026-08-30T21:39:40Z'
+selection_policy: provided_source_plus_supporting_literature
+citation_threshold: 100
+papers:
+- id: TK1974
+  title: 'Judgment under Uncertainty: Heuristics and Biases'
+  authors: []
+  year: 1974
+  journal: Science
+  doi_or_url: https://pubmed.ncbi.nlm.nih.gov/17835457/
+  citation_count: 0
+  is_high_impact: true
+  open_access: true
+  used_for:
+  - primary_protocol_source
+  - comparison_then_absolute_estimation
+  parameter_bindings: {}
+  notes: User-provided primary source. Full text inspected at NC State faculty-hosted
+    copy, Science185 pp1128-1129. Citation count not queried; 0 means unknown, not
+    zero citations. New facts and timings are an explicitly unvalidated adaptation.

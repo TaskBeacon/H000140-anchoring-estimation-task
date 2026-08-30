@@ -1,0 +1,348 @@
+subinfo_fields:
+- name: subject_id
+  type: int
+  constraints:
+    min: 101
+    max: 999
+    digits: 3
+subinfo_mapping:
+  subject_id: 被试编号（3位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: '{field} 输入无效'
+window:
+  size:
+  - 1280
+  - 800
+  units: pix
+  screen: 0
+  bg_color: white
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+task:
+  task_name: Anchoring in Numerical Estimation
+  save_path: ./outputs/human
+  language: Chinese
+  voice_enabled: false
+  voice_name: zh-CN-YunyangNeural
+  total_blocks: 1
+  total_trials: 9
+  trial_per_block: 9
+  conditions:
+  - high_anchor
+  - low_anchor
+  - baseline
+  condition_weights: null
+  item_ids:
+  - mercury_year
+  - venus_rotation
+  - mars_year
+  - jupiter_radius
+  - saturn_year
+  - moon_distance
+  - neptune_year
+  - earth_ocean
+  - moon_radius
+  items:
+    mercury_year:
+      question: 水星绕太阳公转一周大约需要多少个地球日？
+      unit: 地球日
+      truth: 88
+      low: 30
+      high: 150
+      max_value: 1000000000
+    venus_rotation:
+      question: 金星相对恒星自转一周大约需要多少个地球日？
+      unit: 地球日
+      truth: 243
+      low: 90
+      high: 400
+      max_value: 1000000000
+    mars_year:
+      question: 火星绕太阳公转一周大约需要多少个地球日？
+      unit: 地球日
+      truth: 687
+      low: 300
+      high: 1000
+      max_value: 1000000000
+    jupiter_radius:
+      question: 木星的平均半径大约是多少千米？
+      unit: 千米
+      truth: 69911
+      low: 30000
+      high: 110000
+      max_value: 1000000000
+    saturn_year:
+      question: 土星绕太阳公转一周大约需要多少个地球年？
+      unit: 地球年
+      truth: 29.4
+      low: 10
+      high: 50
+      max_value: 1000000000
+    moon_distance:
+      question: 地球到月球的平均距离大约是多少千米？
+      unit: 千米
+      truth: 384400
+      low: 150000
+      high: 600000
+      max_value: 1000000000
+    neptune_year:
+      question: 海王星绕太阳公转一周大约需要多少个地球年？
+      unit: 地球年
+      truth: 165
+      low: 60
+      high: 270
+      max_value: 1000000000
+    earth_ocean:
+      question: 地球表面大约有百分之多少被海洋覆盖？
+      unit: '%'
+      truth: 71
+      low: 30
+      high: 90
+      max_value: 100
+    moon_radius:
+      question: 月球的平均半径大约是多少千米？
+      unit: 千米
+      truth: 1740
+      low: 700
+      high: 2800
+      max_value: 1000000000
+  material_version: astronomy-pilot-v1
+  key_list:
+  - f
+  - j
+  - return
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - space
+  continue_key: space
+  submit_key: return
+  comparison_keys:
+  - f
+  - j
+  confidence_keys:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  knowledge_keys:
+  - '1'
+  - '2'
+  - '3'
+  seed_mode: same_across_sub
+  overall_seed: 140031
+  response_mode: text
+  hide_cursor: false
+  delta: 0.0
+timing:
+  fixation_duration: 0.5
+  comparison_duration: 10.0
+  estimate_duration: 30.0
+  confidence_duration: 5.0
+  knowledge_duration: 5.0
+  saved_duration: 0.5
+stimuli:
+  instruction:
+    type: text
+    font: SimHei
+    text: '数值估计
+
+
+      你将回答九道天文数量题，每题只出现一次，请不要查资料。
+
+      有些题先给出一个预设比较数；它不是答案，也不保证接近答案。
+
+      请判断题目所问的数量：按 F 表示低于比较数，按 J 表示高于比较数。
+
+      若认为刚好相等，也按 F。比较最多十秒。
+
+
+      随后输入你自己的估计；没有比较数的题会直接进入估计。
+
+      只输入数字，可用英文小数点，不输入单位、逗号或百分号。
+
+      按回车提交，每题最多三十秒。时间到后未提交的文字仅作草稿保存。
+
+      提交空白或非数字会被记录为无效，不会要求重新填写。
+
+
+      估计后按 1 到 4 报告信心，再按 1 到 3 报告原有知识。
+
+      每次评分最多五秒；不会显示答案、对错或得分。
+
+      按空格键开始。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  fixation:
+    type: text
+    font: SimHei
+    text: +
+    color: black
+    height: 36
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  question:
+    type: text
+    font: SimHei
+    text: '{question}'
+    color: black
+    height: 30
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 210
+  comparison:
+    type: text
+    font: SimHei
+    text: '你认为该数量低于还是高于
+
+      {anchor} {unit}？'
+    color: black
+    height: 32
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 40
+  comparison_options:
+    type: text
+    font: SimHei
+    text: 低于或等于                    高于
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - -100
+  estimate_label:
+    type: text
+    font: SimHei
+    text: 请输入你的估计（单位：{unit}）
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 100
+  entry_hint:
+    type: text
+    font: SimHei
+    text: 只填数字和英文小数点；回车提交
+    color: black
+    height: 22
+    wrapWidth: 1080
+    pos:
+    - 0
+    - -105
+  editor:
+    type: textbox
+    text: ''
+    font: SimHei
+    color: black
+    pos:
+    - 0
+    - 0
+    size:
+    - 650
+    - 90
+    letterHeight: 30
+    alignment: left
+    editable: true
+    fillColor: white
+    borderColor: '#777777'
+    borderWidth: 1
+  confidence:
+    type: text
+    font: SimHei
+    text: '你对刚才的估计有多大信心？
+
+
+      1　很少信心
+
+      2　有些信心
+
+      3　比较有信心
+
+      4　非常有信心'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  knowledge:
+    type: text
+    font: SimHei
+    text: '在本任务之前，你对这个事实的了解程度？
+
+
+      1　基本靠猜
+
+      2　模糊知道
+
+      3　原本知道'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  saved:
+    type: text
+    font: SimHei
+    text: 本题回答已记录。
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  good_bye:
+    type: text
+    font: SimHei
+    text: '任务完成，谢谢参与。
+
+
+      此处不显示答案或个人锚定评分。
+
+      按空格键结束并保存数据。'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+triggers:
+  map:
+    experiment_start: 1
+    fixation_onset: 10
+    comparison_onset: 20
+    comparison_lower: 21
+    comparison_higher: 22
+    comparison_timeout: 29
+    estimate_onset: 30
+    estimate_submit: 31
+    estimate_timeout: 39
+    confidence_onset: 40
+    confidence_response: 41
+    confidence_timeout: 49
+    knowledge_onset: 50
+    knowledge_response: 51
+    knowledge_timeout: 59
+    saved_onset: 60
+    experiment_end: 99
+  driver:
+    type: mock
+  policy:
+    strict: false
+  timing:
+    post_delay_s: 0.0

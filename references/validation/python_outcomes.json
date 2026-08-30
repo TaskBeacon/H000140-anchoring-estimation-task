@@ -1,0 +1,170 @@
+[
+  {
+    "text": "0",
+    "submitted": true,
+    "rt": 0.2,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "0",
+      "estimate_submitted": true,
+      "estimate_valid": true,
+      "estimate_status": "valid",
+      "estimate_value": 0.0,
+      "estimate_draft_value": 0.0,
+      "estimate_submit_rt_s": 0.2,
+      "relative_error": -1.0,
+      "anchor_scaled_estimate": -0.5
+    }
+  },
+  {
+    "text": "71.5",
+    "submitted": true,
+    "rt": 1.1,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "71.5",
+      "estimate_submitted": true,
+      "estimate_valid": true,
+      "estimate_status": "valid",
+      "estimate_value": 71.5,
+      "estimate_draft_value": 71.5,
+      "estimate_submit_rt_s": 1.1,
+      "relative_error": 0.007042253521126761,
+      "anchor_scaled_estimate": 0.6916666666666667
+    }
+  },
+  {
+    "text": "71",
+    "submitted": false,
+    "rt": null,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "71",
+      "estimate_submitted": false,
+      "estimate_valid": false,
+      "estimate_status": "timeout",
+      "estimate_value": null,
+      "estimate_draft_value": 71.0,
+      "estimate_submit_rt_s": null,
+      "relative_error": null,
+      "anchor_scaled_estimate": null
+    }
+  },
+  {
+    "text": "",
+    "submitted": true,
+    "rt": 0.4,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "",
+      "estimate_submitted": true,
+      "estimate_valid": false,
+      "estimate_status": "blank",
+      "estimate_value": null,
+      "estimate_draft_value": null,
+      "estimate_submit_rt_s": 0.4,
+      "relative_error": null,
+      "anchor_scaled_estimate": null
+    }
+  },
+  {
+    "text": "0.25",
+    "submitted": true,
+    "rt": 0.3,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "0.25",
+      "estimate_submitted": true,
+      "estimate_valid": true,
+      "estimate_status": "valid",
+      "estimate_value": 0.25,
+      "estimate_draft_value": 0.25,
+      "estimate_submit_rt_s": 0.3,
+      "relative_error": -0.9964788732394366,
+      "anchor_scaled_estimate": -0.49583333333333335
+    }
+  },
+  {
+    "text": "1,000",
+    "submitted": true,
+    "rt": 0.3,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "1,000",
+      "estimate_submitted": true,
+      "estimate_valid": false,
+      "estimate_status": "invalid_format",
+      "estimate_value": null,
+      "estimate_draft_value": null,
+      "estimate_submit_rt_s": 0.3,
+      "relative_error": null,
+      "anchor_scaled_estimate": null
+    }
+  },
+  {
+    "text": "101",
+    "submitted": true,
+    "rt": 0.8,
+    "item": {
+      "question": "地球表面大约有百分之多少被海洋覆盖？",
+      "unit": "%",
+      "truth": 71,
+      "low": 30,
+      "high": 90,
+      "max_value": 100
+    },
+    "outcome": {
+      "estimate_text": "101",
+      "estimate_submitted": true,
+      "estimate_valid": false,
+      "estimate_status": "out_of_range",
+      "estimate_value": null,
+      "estimate_draft_value": null,
+      "estimate_submit_rt_s": 0.8,
+      "relative_error": null,
+      "anchor_scaled_estimate": null
+    }
+  }
+]

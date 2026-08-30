@@ -1,0 +1,2 @@
+Command: ['C:/nvm4w/nodejs/node.exe', 'psyflow-web-task140/node_modules/typescript/bin/tsc', '--noEmit', '-p', 'H000140-anchoring-estimation-task/references/validation/tsconfig.scoped.json']
+Exit code: 0
