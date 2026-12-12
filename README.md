@@ -3,7 +3,7 @@
 |---|---|
 | Name | Anchoring in Numerical Estimation |
 | Version | v0.1.0 |
-| Date Updated | 2026-08-31 |
+| Date Updated | 2026-12-12 |
 | PsyFlow Version | 43e52fb or newer |
 | PsychoPy Version | 2025.2.4 |
 | Modality | behavioral |
@@ -62,6 +62,8 @@ Native canonical run: `python main.py human`; QA `psyflow-qa . --config config/c
 ## 4. Methods (for academic publication)
 Participants estimate nine astronomy quantities in a within-participant, counterbalanced three-condition pilot. Items are assigned by a three-list cyclic rotation and randomized in order by PsyFlow. Comparative judgment is followed by a blank absolute numeric estimate, then exploratory confidence and self-reported prior knowledge. Baseline skips comparative judgment. Display and deadlines are adaptation parameters, not reported original-study settings.
 
+Each row now includes `subject_id`, `schedule_seed` (140031 + ID) and `run_mode` (native human/qa/sim or web human/demo). Use coded participant IDs. Exclude non-human runs from research analyses. The mode identifies the launch path and cannot verify who entered responses. The archived 2026-08-31 traces predate these fields.
+
 Reduced data contain one row per item with item ID, assignment list, arm, anchor/truth/units, comparison response/RT, raw estimate/draft/submission status, parsed value, relative error, anchor-scaled estimate, ratings and phase data. Numeric0 is valid; blank, invalid and timeout differ. Primary anchored inclusion requires a comparison response and valid estimate. Missing comparison is retained for sensitivity analyses. RT is framework response latency in seconds; coarse absolute timestamps are not subsecond timing evidence.
 
 Analyse high-minus-low within each item across participants, preferably with participant/item models or item-level median contrasts scaled by that item's high-minus-low anchor gap. Baseline comparisons also require item adjustment. Do not mix raw units across questions or ignore list/sequence balance. Confidence and knowledge are post-treatment exploratory reports, not causal moderators.
@@ -73,4 +75,4 @@ Web port: source-only shared runtime integration; see [alignment](transfer_node.
 
 Native automation limitation: actual Chinese screens and ASCII0 in the editor were visually verified. Automated OS Return was not captured, so physical-human submission on the default PTB keyboard is not claimed verified. Native QA/simulation uses explicitly synthetic keys/buffers; these are not OS-input evidence.
 
-Validation: five native build gates passed (initial metadata failure retained), five native semantic tests, one reviewed imagegen plot, and19web/runtime tests plus scoped TypeScript including owned tests. Real browser full9item export produced53raw stages;6valid,2timeouts,1invalid, all exact native formula/assignment parity. All archived browser responses are synthetic operator tests although production configuration exports synthetic_fixture=false. This is not scientific validation of anchoring efficacy.
+Original 2026-08-31 validation: five native build gates passed (initial metadata failure retained), five native semantic tests, one reviewed imagegen plot, and19web/runtime tests plus scoped TypeScript including owned tests. Real browser full9item export produced53raw stages;6valid,2timeouts,1invalid, all exact native formula/assignment parity. All archived browser responses are synthetic operator tests although production configuration exports synthetic_fixture=false. This is not scientific validation of anchoring efficacy.

@@ -10,11 +10,15 @@ export function buildTrials(settings:Settings,stimBank:StimBank):CompiledTrial[]
     trial.unit(id).addStim(stimBank.get(id)).waitAndContinue({keys:[String(settings.continue_key)]});trials.push(trial.build());
   };
   wait('instruction');
-  const labels=assignedConditions(settings.item_ids as string[],settings.conditions,validateSubjectId(settings.subject_id));
+  const subjectId=validateSubjectId(settings.subject_id);
+  const labels=assignedConditions(settings.item_ids as string[],settings.conditions,subjectId);
+  if(settings.total_blocks!==1||settings.total_trials!==labels.length||settings.condition_weights!=null){
+    throw new Error('Use one unweighted block with exactly one trial per item');
+  }
   settings.assigned_conditions=labels;
+  settings.block_seed=[Number(settings.overall_seed)+subjectId];
   const blockSettings=TaskSettings.from_dict({...settings,conditions:labels});
   const block=new BlockUnit({block_id:'anchoring',block_idx:0,settings:blockSettings,n_trials:Number(settings.total_trials)});
-  block.seed=Number(settings.overall_seed)+validateSubjectId(settings.subject_id);
   block.generate_conditions({weights:settings.resolve_condition_weights()});
   block.conditions.forEach((condition,index)=>{
     const trial=new TrialBuilder({trial_id:next_trial_id(),block_id:'anchoring',trial_index:index,condition});trial.setTrialState('block_idx',0);

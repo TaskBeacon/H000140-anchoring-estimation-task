@@ -5,7 +5,10 @@ export function validateSubjectId(value:unknown):number {
 }
 export function assignedConditions(itemIds:string[],arms:string[],subjectId:unknown):string[]{
  const sid=validateSubjectId(subjectId);
- if(itemIds.length%3||new Set(itemIds).size!==itemIds.length||arms.length!==3)throw new Error('Need unique items in multiples of3 and three arms');
+ if(!itemIds.length||itemIds.length%3||new Set(itemIds).size!==itemIds.length||arms.length!==3||
+    !['high_anchor','low_anchor','baseline'].every(arm=>arms.includes(arm))){
+   throw new Error('Need unique items in multiples of three and all three anchoring arms');
+ }
  return itemIds.map((item,i)=>`${item}:${arms[(i+sid%3)%3]}`);
 }
 export function numericOutcome(text:unknown,submitted:boolean,rt:unknown,item:Item){

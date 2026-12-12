@@ -6,7 +6,9 @@ export function run_trial(trial:TrialBuilder,condition:string,{settings,stimBank
  const [itemId,arm]=condition.split(':'),item=(settings.items as Record<string,Item>)[itemId];
  const anchor=arm==='high_anchor'?item.high:arm==='low_anchor'?item.low:null,triggers=settings.triggers as Record<string,number>;
  Object.entries({item_id:itemId,assigned_arm:arm,anchor_value:anchor,low_anchor:item.low,high_anchor:item.high,truth:item.truth,unit:item.unit,
-  assignment_list:Number(settings.subject_id)%3,material_version:settings.material_version,synthetic_fixture:false,comparison_response:null,comparison_rt:null}).forEach(([k,v])=>trial.setTrialState(k,v));
+  subject_id:Number(settings.subject_id),schedule_seed:settings.block_seed[0],
+  run_mode:settings.preview_mode==='demo'?'demo':'human',synthetic_fixture:settings.preview_mode==='demo',
+  assignment_list:Number(settings.subject_id)%3,material_version:settings.material_version,comparison_response:null,comparison_rt:null}).forEach(([k,v])=>trial.setTrialState(k,v));
  const fixation=trial.unit('fixation').addStim(stimBank.get('fixation'));
  set_trial_context(fixation,{trial_id:trial.trial_id,phase:'fixation',deadline_s:Number(settings.fixation_duration),valid_keys:[],block_id:trial.block_id,condition_id:condition,stim_id:'fixation'});
  fixation.show({duration:Number(settings.fixation_duration),onset_trigger:triggers.fixation_onset}).to_dict();

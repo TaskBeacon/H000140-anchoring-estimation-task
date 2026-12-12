@@ -14,8 +14,26 @@ describe('T/H140 full canonical semantics',()=>{
  it('keeps byte-identical config and actual native BlockUnit orders',()=>{
   expect(text).toBe(fs.readFileSync(`${source}/config/config.yaml`,'utf8'));
   for(const c of fixture){const s=create(c.subject_id);expect(assignedConditions(s.item_ids as string[],s.conditions,c.subject_id)).toEqual(c.labels);
-   expect(buildTrials(s,bank).filter(t=>!t.exclude_from_reduced).map(t=>t.condition)).toEqual(c.order);}
+   const rows=buildTrials(s,bank).filter(t=>!t.exclude_from_reduced);
+   expect(rows.map(t=>t.condition)).toEqual(c.order);
+   expect(s.block_seed).toEqual([140031+c.subject_id]);
+   for(const row of rows)expect(row.trial_state).toMatchObject({subject_id:c.subject_id,schedule_seed:s.block_seed[0]});}
   expect(buildTrials(settings,bank).filter(t=>!t.exclude_from_reduced).map(t=>t.condition)).toEqual(fixture.find(x=>x.subject_id===140)!.order);
+ });
+ it('rejects repeat, missing and weighted trial plans',()=>{
+  for(const change of [{total_trials:6},{conditions:['high_anchor','baseline','baseline']},
+                       {item_ids:[]},{condition_weights:[1,2,3]},{total_blocks:3}]){
+   expect(()=>buildTrials(Object.assign(create(140),change),bank)).toThrow(/one unweighted block|all three anchoring arms/);
+  }
+ });
+ it('labels walkthroughs separately from human responses',()=>{
+  for(const demo of [true,false]){
+   const s=create(140);
+   if(demo)s.preview_mode='demo';
+   const rows=buildTrials(s,bank).filter(t=>!t.exclude_from_reduced);
+   expect(rows).toHaveLength(9);
+   for(const row of rows)expect(row.trial_state).toMatchObject({run_mode:demo?'demo':'human',synthetic_fixture:demo});
+  }
  });
  it('validates IDs and rotates every item across three lists without repeats',()=>{
   for(const bad of [null,true,100,1000,'1e2','101.0',101.1,' 101','001'])expect(()=>validateSubjectId(bad)).toThrow();
@@ -36,6 +54,7 @@ describe('T/H140 full canonical semantics',()=>{
  it('zero is valid; drafts, invalid and out of range do not become zero',()=>{
   const item=(settings.items as Record<string,Item>).earth_ocean;
   expect(numericOutcome('0',true,.2,item).estimate_value).toBe(0);
+  expect(numericOutcome(0,true,.2,item).estimate_value).toBe(0);
   for(const [raw,status] of [['','blank'],['1,000','invalid_format'],['1e2','invalid_format'],['-1','invalid_format'],['101','out_of_range']]){const o=numericOutcome(raw,true,.2,item);expect(o.estimate_status).toBe(status);expect(o.estimate_value).toBeNull();}
   expect(numericOutcome('71',false,null,item)).toMatchObject({estimate_valid:false,estimate_status:'timeout',estimate_value:null,estimate_draft_value:71});
  });
